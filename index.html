@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MONU MOVIES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{background:#080808;padding:20px;color:#e50914;font-size:25px;font-weight:bold}
+.hero{padding:45px 20px;background:linear-gradient(120deg,#390d13,#151515)}
+.hero h1{font-size:38px}
+.hero p{color:#ddd}
+input,select{padding:13px;margin:8px 0;background:#222;color:white;border:1px solid #555;border-radius:5px;width:100%}
+main{padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#222;border-radius:8px;overflow:hidden}
+.poster{height:150px;display:flex;align-items:end;padding:12px;font-size:20px;font-weight:bold;background:linear-gradient(135deg,#671522,#171717)}
+.card p{padding:0 10px;color:#bbb;font-size:13px}
+.card a{display:block;margin:10px;background:#e50914;color:white;text-align:center;padding:11px;text-decoration:none;border-radius:4px;font-size:13px}
+h2{margin-top:28px}
+footer{padding:25px;color:#aaa;font-size:12px}
+</style>
+</head>
+<body>
+<header>MONU MOVIES 🎬</header>
+<section class="hero">
+<h1>HINDI CINEMA</h1>
+<p>आपकी पसंदीदा हिंदी फिल्मों का ठिकाना।</p>
+</section>
+<main>
+<h2>🔍 अपनी फिल्म खोजें</h2>
+<input id="search" placeholder="Movie का नाम लिखें..." oninput="findMovie()">
+<div class="grid" id="movies">
+<div class="card"><div class="poster">BOLLYWOOD</div><p>Hindi Movies</p><a href="https://www.netflix.com/in/">Official Movies</a></div>
+<div class="card"><div class="poster">SOUTH</div><p>Hindi Dubbed</p><a href="https://www.primevideo.com/">Official Movies</a></div>
+<div class="card"><div class="poster">ACTION</div><p>Action Movies</p><a href="https://www.zee5.com/">Watch Movies</a></div>
+<div class="card"><div class="poster">CLASSIC</div><p>Old Hindi Movies</p><a href="https://www.youtube.com/movies">Watch Movies</a></div>
+</div>
+<h2>Official Platforms</h2>
+<p>Netflix · Prime Video · JioHotstar · ZEE5 · YouTube</p>
+</main>
+<footer>© 2026 MONU MOVIES. केवल आधिकारिक और कानूनी मूवी लिंक।</footer>
+<script>
+function findMovie(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
